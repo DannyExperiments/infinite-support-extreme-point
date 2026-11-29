@@ -3,10 +3,18 @@ message: "Cite the accompanying manuscript when using this result."
 title: "An infinite-support extreme point in a combinatorial Banach space"
 authors:
   - name: "DannyExperiments"
-version: "1.0.0"
 keywords:
   - combinatorial Banach spaces
   - extreme points
   - hereditary families
   - noncompact families
   - active constraints
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/infinite-support-extreme-point"
+doi: "10.5281/zenodo.24649928"
+preferred-citation:
+  type: article
+  title: "An infinite-support extreme point in a combinatorial Banach space"
+  authors:
+    - name: "DannyExperiments"
+  doi: "10.5281/zenodo.24649928"

@@ -1,3 +1,5 @@
 # Citation status
 
-The CFF names the manuscript and project. A public identifier can be added if and when this version is deposited.
+Cite *An infinite-support extreme point in a combinatorial Banach space*, DannyExperiments. Record the Git commit of the copy consulted.
+
+Version 1.0.0 has Zenodo draft DOI `10.5281/zenodo.24649928` reserved. Registration and public resolution are pending publication of the Zenodo record.

@@ -1,0 +1,155 @@
+{
+  "title": "Three saturated constraints pin one block",
+  "caption": "The three translucent sections of the unit cube lie in x+y=1, x+z=1 and y+z=1. Their only common point is (½,½,½). After fixing the prefix, each following block repeats the same pinning argument at half scale.",
+  "points": [
+    [
+      "A",
+      0,
+      1,
+      0
+    ],
+    [
+      "B",
+      1,
+      0,
+      0
+    ],
+    [
+      "C",
+      1,
+      0,
+      1
+    ],
+    [
+      "D",
+      0,
+      1,
+      1
+    ],
+    [
+      "E",
+      0,
+      0,
+      1
+    ],
+    [
+      "F",
+      1,
+      1,
+      0
+    ],
+    [
+      "center",
+      0.5,
+      0.5,
+      0.5
+    ]
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "faces": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      1,
+      5,
+      3
+    ],
+    [
+      4,
+      2,
+      5,
+      0
+    ]
+  ],
+  "note": "This is the first block's three active constraint equations. The same incidence matrix governs perturbations in each block.",
+  "problem": "Q3450",
+  "legend": [
+    "x + y = 1",
+    "x + z = 1",
+    "y + z = 1",
+    "Common point"
+  ],
+  "arrows": false,
+  "edgeGroups": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+  ],
+  "pointGroups": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    3
+  ]
+}
