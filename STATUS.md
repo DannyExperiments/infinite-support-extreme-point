@@ -1,3 +1,5 @@
-# Status
+# Review and publication status
 
-Private release candidate. The theorem and compact comparison passed internal mathematical review. The literature audit was targeted and supports a cautious novelty assessment. The mathematical claim has no recorded external peer review. The repository contains locally checked finite and partial formal evidence. Hosted workflow status and deposit identifiers are pending publication.
+An infinite-support extreme point in a combinatorial Banach space. The mathematical argument and literature search were independently reviewed within the project. The manuscript has not undergone external peer review. The scope of the Lean formalization and computational checks is recorded in the [claims matrix](CLAIMS_EVIDENCE_MATRIX.md).
+
+[Audited version 1.0.0](https://github.com/DannyExperiments/infinite-support-extreme-point/releases/tag/v1.0.0) · [Zenodo archive](https://doi.org/10.5281/zenodo.24649928)

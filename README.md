@@ -2,6 +2,7 @@
 
 <!-- verification-workflow-badges -->
 [![Repository verification](https://github.com/DannyExperiments/infinite-support-extreme-point/actions/workflows/verify.yml/badge.svg)](https://github.com/DannyExperiments/infinite-support-extreme-point/actions/workflows/verify.yml) [![Finite diagnostic](https://github.com/DannyExperiments/infinite-support-extreme-point/actions/workflows/diagnostics.yml/badge.svg)](https://github.com/DannyExperiments/infinite-support-extreme-point/actions/workflows/diagnostics.yml) [![Partial Lean check](https://github.com/DannyExperiments/infinite-support-extreme-point/actions/workflows/lean.yml/badge.svg)](https://github.com/DannyExperiments/infinite-support-extreme-point/actions/workflows/lean.yml) [![PDF build](https://github.com/DannyExperiments/infinite-support-extreme-point/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/infinite-support-extreme-point/actions/workflows/pdf.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649928.svg)](https://doi.org/10.5281/zenodo.24649928)
 <!-- /verification-workflow-badges -->
 
 We construct a noncompact hereditary family of finite sets for which the real combinatorial Banach space has an extreme point that is positive in every coordinate. This answers the finite-support question after Problem 4.0.1 in Sebastian Jachimek's dissertation. [Original question, printed p. 65](https://bip.uni.wroc.pl/download/attachment/50013/rozprawa-doktorska-s_jachimek.pdf#page=67)
