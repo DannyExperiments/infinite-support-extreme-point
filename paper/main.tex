@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Fam}{\mathcal F}
+\title[An infinite-support extreme point]{An infinite-support extreme point in a combinatorial Banach space}
+\date{}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{7}
+\begin{document}
+\begin{abstract}
+We construct a hereditary, noncompact family of finite subsets of
+the natural numbers for which the associated real combinatorial
+Banach space has an extreme point positive on every coordinate.
+The coordinates are arranged in triples, and three active
+constraints in each block determine that block once the preceding
+blocks are known. This answers the finite-support question
+raised after Problem~4.0.1 in Jachimek's dissertation.
+\end{abstract}
+\maketitle
+
+\section{The finite-support question}
+For a hereditary family $\Fam$ of finite subsets of $\mathbb N$
+containing every singleton, let $X_{\Fam}$ be the completion of
+real $c_{00}$ under
+\[
+   \|z\|_{\Fam}=\sup_{A\in\Fam}\sum_{i\in A}|z_i|.
+\]
+In the discussion after Problem~4.0.1, on p.~65 of his dissertation,
+Jachimek~\cite{jachimek} asks whether extreme points still have finite
+support for noncompact hereditary families. Finite support for regular
+families is established in~\cite[Lemma~2.6]{beanland}.
+
+\begin{theorem}
+There exists a hereditary family $\Fam$ of finite subsets of
+$\mathbb N$ that contains every singleton and is noncompact in the
+product topology, and the unit ball of $X_{\Fam}$ has an extreme
+point $x$ with $x_i>0$ for every $i$. Moreover, $x\in\ell_1$.
+\end{theorem}
+\begin{proof}
+Index the coordinates by $(n,j)$ for $n\ge1$ and $j\in\{0,1,2\}$,
+and let $E_n$ denote the three coordinates in block $n$. For every pair $P$ in that block, set
+\[
+ F(n,P)=\{(i,0):1\le i<n\}\cup P.
+\]
+Let $\Fam$ consist of all subsets of all these generators. Each
+coordinate appears in at least one generator, and the family is
+hereditary. Choosing one $P_n$ for each $n$ makes $F(n,P_n)$
+converge pointwise to $\{(i,0):i\ge1\}$. This limit is infinite
+and hence is absent from $\Fam$, proving noncompactness.
+
+Put $x_{n,j}=2^{-n}$ for all $n,j$. The domination
+$\|\cdot\|_{\Fam}\le\|\cdot\|_1$ on $c_{00}$ shows that the
+coordinate truncations of $x$ converge in $X_{\Fam}$, since
+$\|x\|_1=3$. Coordinate evaluations are continuous because each
+singleton belongs to $\Fam$. The norm formula extends to the
+completion. Indeed, each signed finite sum over a set in $\Fam$
+defines a functional of norm at most one. The supremum of these
+functionals gives the displayed norm on $c_{00}$. It is a
+1-Lipschitz function on the completion, so density gives the
+same formula there. In particular, coordinates determine each element.
+
+Every generator is active:
+\[
+    \sum_{t\in F(n,P)}x_t
+      =\sum_{i=1}^{n-1}2^{-i}+2\cdot2^{-n}=1.
+\]
+By heredity and positivity this gives $\|x\|_{\Fam}=1$.
+Now suppose that $x+h$ and $x-h$ are both in the unit ball. Over
+every generator the signed linear sums are at most one because the
+corresponding absolute-value sums are at most one. Thus
+$1\pm\sum_{t\in F(n,P)}h_t\le1$, and both signs give
+$\sum_{t\in F(n,P)}h_t=0$.
+
+In the first block each of the three pair sums is zero. Writing the
+three coordinates as $a,b,c$, the equations
+$a+b=a+c=b+c=0$ give $a=b=c=0$ by subtraction and substitution.
+For any later block, the preceding blocks vanish by induction, so
+its three constraints reduce to the same pair equations. All
+coordinates of $h$ vanish, and therefore $h=0$ in $X_{\Fam}$.
+This proves extremality.
+\end{proof}
+
+\section{Compact-family comparison}
+\begin{proposition}
+If $\Fam$ is compact and hereditary, each extreme point of the unit
+ball of $X_{\Fam}$ has finite support.
+\end{proposition}
+\begin{proof}
+For $x\in X_{\Fam}$ the sums $\sum_{i\in A}|x_i|$, as functions of
+$A\in\Fam$, are uniform limits of their continuous finite truncations.
+The uniform bound on the error is the norm of the coordinate tail of
+$x$. These tails converge in norm to zero by density of $c_{00}$
+and contractivity of coordinate restrictions.
+
+Every extreme point of the unit ball has norm one. If there were
+norming sets $A_k$ containing support indices $i_k\to\infty$, a
+subsequence of $A_k$ would converge to a finite norming set $A$ by
+compactness and continuity. Eventually $A\subseteq A_k$ and
+$i_k\not\in A$, so the sum on $A_k$ is strictly larger than the
+sum on $A$, a contradiction. Thus the norming sets together meet
+the support only in finitely many indices.
+
+For an infinite-support $x$ choose a support coordinate $i$ outside
+that finite set. The subcollection of $\Fam$ containing $i$ is
+clopen and compact. The maximum of the coordinate sums on it is
+strictly below one, so a nonzero perturbation $\pm\varepsilon e_i$
+with size smaller than the gap preserves both unit-ball constraints.
+This contradicts extremality.
+\end{proof}
+
+\section{Relation to finite active constraints}
+A worked instance uses the second block. Each generator includes the
+single distinguished coordinate of weight $1/2$ from the first block
+and two coordinates of weight $1/4$ from the second. Each sum is one.
+The three first-block equations remove the prefix terms, and the
+three second-block equations then determine all three second-block
+coordinates.
+
+Borodulin-Nadzieja, Farkas and Pelczar-Barwacz~\cite[\S8]{duality}
+use finite active constraints through incidence matrices for related
+extreme-point questions. In this construction every pair of a block
+is admissible while its full triple is absent, so the hereditary
+family cannot be the family of finite cliques of a graph. The
+infinite chain of finite constraints yields an extreme point in the
+primal completion. A characterization of the full extreme set for
+general hereditary families is a separate question.
+
+\medskip
+\noindent\textbf{Research disclosure.} DannyExperiments directed the work. AI systems assisted with proof development, internal review, manuscript preparation, and the companion checks. This manuscript has undergone internal review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

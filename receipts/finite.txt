@@ -1,0 +1,1 @@
+72 exact active sums; rational constraint rank 72.

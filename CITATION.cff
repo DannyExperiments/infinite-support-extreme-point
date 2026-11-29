@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the accompanying manuscript when using this result."
+title: "An infinite-support extreme point in a combinatorial Banach space"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+keywords:
+  - combinatorial Banach spaces
+  - extreme points
+  - hereditary families
+  - noncompact families
+  - active constraints

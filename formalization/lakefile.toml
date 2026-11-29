@@ -1,0 +1,6 @@
+name = "infiniteSupportExtremePoint"
+version = "1.0.0"
+defaultTargets = ["ActiveConstraints"]
+
+[[lean_lib]]
+name = "ActiveConstraints"

@@ -1,0 +1,11 @@
+# Independent mathematical review — Q3450
+
+**Verdict:** Pass. High confidence for the claimed primal extreme point and compact comparison.
+
+Each finite generator contains one distinguished coordinate in each earlier block and exactly two in the current block. All singletons occur. Along any sequence with one generator per block, each distinguished coordinate eventually occurs and each other coordinate eventually does not. The limit is infinite, so the hereditary family is noncompact in the product topology. The vector has l1 norm 3 and belongs to the completion by domination of the family norm by the l1 norm. The constraint value at each generator is exactly 1 by the geometric sum, so heredity gives norm 1.
+
+There is no hidden completeness issue in identifying coordinates. Every finite signed constraint is bounded in the original norm on c00 and extends. The supremum of the extended constraints equals the completed norm by approximation and the uniform bound on their operator norms. Hence equality of all coordinates implies equality of elements.
+
+For any midpoint decomposition, positivity of x implies that the sum of the perturbations on each active generator must vanish by considering both signs. Each block's three pair sums are then zero after eliminating previous blocks. The 3×3 pair-incidence matrix has determinant −2 up to sign, so the only possible perturbation is zero. The proof as worded is for real scalars. If complex scalars are of interest, the same argument first eliminates the real parts, and then any nonzero imaginary coordinate makes the absolute-value sum of a generator containing it exceed 1.
+
+The compact comparison is valid as well. Coordinate truncations are contractions in the family norm and tend strongly to the identity by c00 density. The corresponding set sums converge uniformly. A sequence of norming sets with escaping support coordinates has a cluster point that is a finite norming set. The finite limit set is eventually contained in each set in the convergent subsequence, which then also contains an extra positive coordinate, a contradiction. Compactness of the sets containing an unused coordinate gives a uniform positive gap and permits a perturbation in that coordinate. I found no proof defect.

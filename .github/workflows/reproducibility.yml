@@ -1,0 +1,26 @@
+name: Repository reproducibility
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check --strict SHA256SUMS.txt
+      - run: python3 -IB verification/check.py | diff -u receipts/finite.txt -
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: formalization
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - working-directory: formalization
+        run: |
+          lake build
+          lean -DwarningAsError=true ActiveConstraints.lean | diff -u ../receipts/lean-axioms.txt -

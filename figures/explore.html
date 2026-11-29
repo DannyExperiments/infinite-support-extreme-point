@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three active constraints per block</title>
+<style>
+:root{color-scheme:light;--paper:#fcf8f1;--ink:#192d39;--teal:#14716e;--ochre:#9c522b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.045em;line-height:1.1;margin:0 0 .7rem}
+p{max-width:45rem;margin:.6rem 0 1.2rem}
+.controls{display:flex;align-items:start;flex-wrap:wrap;gap:.65rem;margin:1.8rem 0 1rem}
+label{font-weight:700}select{font:inherit;background:white;color:var(--ink);border:1px solid #8a969a;border-radius:.35rem;padding:.25rem;margin-left:.35rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;padding:0}
+.cell{min-width:0;min-height:4.75rem;padding:.62rem;border-radius:.55rem;background:#e9e5db;font-variant-numeric:tabular-nums}
+.cell.pair{background:var(--teal);color:white}.cell.prefix{background:var(--ochre);color:white}
+.cell strong,.cell small{display:block} .cell small{font-weight:700}
+.math{border-top:2px solid #d7d9d3;margin-top:1.4rem;padding-top:1rem}
+#sum{font-weight:700;font-size:1.3rem}
+#equations{padding-left:1.3rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Three active constraints per block</h1>
+<p>Each constraint takes one distinguished coordinate from every earlier block and two coordinates from the chosen block.</p>
+<div class="controls">
+<label for="block">Block <select id="block"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label for="pair">Pair <select id="pair"><option value="0">0 and 1</option><option value="1">0 and 2</option><option value="2">1 and 2</option></select></label>
+</div>
+<ul class="grid" id="grid" aria-label="Coordinate blocks and active roles"></ul>
+<div class="math" aria-live="polite">
+<div id="sum"></div>
+<p id="prefix-note"></p>
+<ol id="equations"></ol>
+<p>Subtract two equations to equate two coordinates. Their pair equation then forces both to be zero, and the remaining equation fixes the third.</p>
+</div>
+</main>
+<script>
+"use strict";
+const pairs = [[0, 1], [0, 2], [1, 2]];
+const blockInput = document.getElementById("block");
+const pairInput = document.getElementById("pair");
+const grid = document.getElementById("grid");
+const sum = document.getElementById("sum");
+const prefixNote = document.getElementById("prefix-note");
+const equations = document.getElementById("equations");
+
+function update() {
+  const block = Number(blockInput.value);
+  const pair = pairs[Number(pairInput.value)];
+  const terms = [];
+  grid.replaceChildren();
+  equations.replaceChildren();
+  for (let row = 1; row <= block; row += 1) {
+    for (let j = 0; j < 3; j += 1) {
+      const cell = document.createElement("li");
+      const coordinate = document.createElement("strong");
+      const weight = document.createElement("span");
+      const role = document.createElement("small");
+      const current = row === block && pair.includes(j);
+      const earlier = row < block && j === 0;
+      cell.className = current ? "cell pair" : earlier ? "cell prefix" : "cell";
+      coordinate.textContent = `(${row}, ${j})`;
+      weight.textContent = `1/${2 ** row}`;
+      role.textContent = current ? "Pair" : earlier ? "Prefix" : "";
+      if (current || earlier) terms.push(weight.textContent);
+      cell.append(coordinate, weight, role);
+      grid.append(cell);
+    }
+  }
+  sum.textContent = `${terms.join(" + ")} = 1`;
+  prefixNote.textContent = block === 1 ?
+    "Block 1 has no prefix. The three pair constraints give these perturbation equations." :
+    `After the earlier blocks vanish, block ${block} has these three perturbation equations.`;
+  for (const [left, right] of pairs) {
+    const equation = document.createElement("li");
+    equation.textContent = `h(${block}, ${left}) + h(${block}, ${right}) = 0`;
+    equations.append(equation);
+  }
+}
+blockInput.addEventListener("change", update);
+pairInput.addEventListener("change", update);
+update();
+</script>
+</body>
+</html>

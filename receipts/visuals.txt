@@ -1,0 +1,3 @@
+Offline explorer DOM replay passed all 15 block and pair choices.
+Animated GIF validated: 960 × 470, six distinct frames, 1.35 seconds per frame.
+Representative frame visually checked for labels, layout and contrast.

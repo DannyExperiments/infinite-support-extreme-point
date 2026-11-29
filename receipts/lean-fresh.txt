@@ -1,0 +1,6 @@
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+ℹ [2/3] Built ActiveConstraints (349ms)
+info: ActiveConstraints.lean:49:0: 'ActiveConstraints.active_budget' depends on axioms: [propext, Quot.sound]
+info: ActiveConstraints.lean:50:0: 'ActiveConstraints.pair_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ActiveConstraints.lean:51:0: 'ActiveConstraints.blocks_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).
